@@ -1,7 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T4NBPR3J"></script>
+  <script>
+  // Dahili ziyaretci: ?ic=1 bu tarayiciyi isaretler, ?ic=0 kaldirir. Isaretli tarayicida olcum kodu yuklenmez.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search).get('ic');
+      if (p === '1') localStorage.setItem('md_ic', '1');
+      if (p === '0') localStorage.removeItem('md_ic');
+      if (localStorage.getItem('md_ic') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T4NBPR3J';
+    document.head.appendChild(s);
+  })();
+  </script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
